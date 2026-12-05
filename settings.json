@@ -1,0 +1,16 @@
+$settings_file = __DIR__ . '/logs/settings.json';
+$default_settings = [
+    'max_failures' => 3,          // Number of failures before ban
+    'ban_duration_hours' => 24    // Duration of ban in hours
+];
+
+// Load current settings or create defaults if missing
+if (file_exists($settings_file)) {
+    $settings = array_merge($default_settings, json_decode(file_get_contents($settings_file), true) ?: []);
+} else {
+    $settings = $default_settings;
+    if (!is_dir(dirname($settings_file))) {
+        mkdir(dirname($settings_file), 0755, true);
+    }
+    file_put_contents($settings_file, json_encode($settings, JSON_PRETTY_PRINT));
+}

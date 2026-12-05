@@ -1,0 +1,14 @@
+# Block direct web access to sensitive files and directories
+<FilesMatch "^\.env|\.sql$|\.py$|\.log$">
+    Require all denied
+</FilesMatch>
+
+# Prevent directory listing
+Options -Indexes
+
+# Set default entry point
+DirectoryIndex index.php index.html
+
+# Block access to backups and migrations folders via HTTP
+RewriteEngine On
+RewriteRule ^(backups|migrations)/ - [F,L]

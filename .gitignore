@@ -1,0 +1,14 @@
+# Environment variables and secrets
+.env
+
+# Database backup archives
+/backups/
+*.sql
+
+# Logs and runtime data
+/logs/
+*.log
+
+# IDE files
+.idea/
+.DS_Store
